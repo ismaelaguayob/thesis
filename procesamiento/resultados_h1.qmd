@@ -24,8 +24,8 @@ bloque rechazará con mayor probabilidad los conceptos del bloque contrario.
 
 La hipótesis se contradice, concepto por concepto, cuando la diferencia entre
 derecha e izquierda es nula o tiene el signo contrario al esperado. Bajo el
-argumento de estructuración, el apoyo de la izquierda a premisas del polo de
-preservación se interpreta como reconocimiento de esas premisas (sección 3).
+argumento de estructuración, el apoyo de la izquierda a premisas de la
+justicia de mercado se interpreta como reconocimiento de esas premisas (sección 3).
 
 ## Seteo de la sesión
 
@@ -403,23 +403,19 @@ izquierda y derecha y sus intervalos son muy amplios.
 ```{r}
 #| label: fig-h1
 #| fig-cap: "Probabilidad predicha de que una intervención apoye y rechace cada concepto, por bloque político, Ley 21.735"
-#| fig-alt: "Dos paneles, apoyo y rechazo, con 12 conceptos agrupados por tipo de justificación; cada punto es la probabilidad predicha en la izquierda o en la derecha, con su intervalo del 95 %. Una letra entre paréntesis indica el bloque esperado."
+#| fig-alt: "Dos paneles, apoyo y rechazo, con 12 conceptos agrupados por tipo de justificación; cada punto es la probabilidad predicha en la izquierda o en la derecha, con su intervalo del 95 %. Una sigla entre paréntesis indica si el concepto se asocia a la justicia de mercado o a la justicia política."
 #| fig-width: 9
 #| fig-height: 5.5
-# Los conceptos se agrupan por tipo de justificación (H1a y H1b). La letra entre
-# paréntesis indica el bloque que, según H1, apoyaría más el concepto.
-DISTRIBUTION <- c("reciprocidad_contributiva", "necesidad_material",
-                  "igualdad_universalismo")
-TYPE_LEVELS <- c("Criterios de\ndistribución", "Organización de\nla previsión")
-label_h1 <- function(d) {
-  mutate(d, etiqueta = paste0(concepto, if_else(esperado == "Esperado: derecha",
-                                                " (D)", " (I)")))
-}
-# Dentro de cada tipo: primero los conceptos esperados en la derecha.
+# Los conceptos se agrupan por tipo de justificación (H1a y H1b). La sigla entre
+# paréntesis indica la justicia a la que se asocia el concepto: H1 espera que la
+# derecha apoye más los de justicia de mercado (JM) y la izquierda, los de
+# justicia política (JP).
+label_h1 <- function(d) mutate(d, etiqueta = justice_label(concept_id))
+# Orden único de las figuras (R/analysis_base.R); el primer nivel queda abajo.
 ordered_h1 <- predictions_h1 |>
   filter(postura == "Apoyo", bloque == "derecha") |>
   label_h1() |>
-  arrange(desc(esperado == "Esperado: izquierda"), estimate)
+  arrange(desc(match(concept_id, CONCEPT_ORDER)))
 concept_order <- ordered_h1$concepto  # lo usan las tablas que siguen
 label_order <- ordered_h1$etiqueta
 plot_h1 <- predictions_h1 |>
@@ -427,8 +423,7 @@ plot_h1 <- predictions_h1 |>
   label_h1() |>
   mutate(bloque = factor(str_to_title(bloque), levels = names(BLOC_COLORS)),
          etiqueta = factor(etiqueta, levels = label_order),
-         tipo = factor(if_else(concept_id %in% DISTRIBUTION, TYPE_LEVELS[1],
-                               TYPE_LEVELS[2]), levels = TYPE_LEVELS))
+         tipo = droplevels(concept_type(concept_id)))
 fig_h1 <- ggplot(plot_h1, aes(x = estimate, y = etiqueta)) +
   geom_errorbar(aes(xmin = conf.low, xmax = conf.high, color = bloque),
                 orientation = "y", width = 0, linewidth = 0.5, alpha = 0.7,
@@ -495,8 +490,8 @@ universalismo no distingue a los bloques (`r dif("igualdad_universalismo")`).
 Que la izquierda apoye la reciprocidad contributiva y la libertad de elección
 como la derecha, y la propiedad de los fondos en
 `r prob("propiedad_individual_fondos", "izquierda")` de sus intervenciones, es
-lo que H1 anticipó como evidencia de estructuración: son premisas del polo de
-preservación reconocidas fuera de él. El patrón es asimétrico: la derecha
+lo que H1 anticipó como evidencia de estructuración: son premisas de la justicia de
+mercado reconocidas fuera de su bloque. El patrón es asimétrico: la derecha
 apoya la necesidad y la igualdad con frecuencia, pero casi nunca el origen
 dictatorial.
 

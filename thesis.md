@@ -307,7 +307,7 @@ La Figura 5 presenta el apoyo y el rechazo a cada concepto, agrupados según los
 
 *![][image4]*
 
-*Nota.* Elaboración propia. Porcentaje de intervenciones sustantivas que apoyan (derecha) o rechazan (izquierda) cada concepto; se etiquetan los valores de al menos 3 %.
+*Nota.* Elaboración propia. Porcentaje de intervenciones sustantivas que apoyan (derecha) o rechazan (izquierda) cada concepto; se etiquetan los valores de al menos 3 %. (JM) y (JP) indican si el concepto se asocia a la justicia de mercado o a la justicia política.
 
 El rechazo recae en las justificaciones sobre la organización de la previsión y, dentro de ellas, en pocos conceptos. La previsión como mercado recibe tantos rechazos como apoyos (32 % y 29 %), al igual que la capitalización individual (13 % y 16 %) y la solidaridad intergeneracional (6 % en ambos casos), y la ineficiencia y riesgo estatal y la conciencia de costos reciben cerca de un rechazo por cada dos apoyos. La propiedad de los fondos y la libertad de elección, en cambio, casi no se rechazan (2 % y 1 %): quienes impulsan la reforma no las niegan, sino que sostienen que su propuesta las respeta (sección 5.5). Estas justificaciones son, además, propias del debate del sistema mixto: salvo la conciencia de costos, aparecen poco en los de la PGU.
 
@@ -321,7 +321,7 @@ En primer lugar, se contrasta la hipótesis de bloques políticos, que compara l
 
 ![][image5]
 
-*Nota.* Elaboración propia. Probabilidades predichas con intervalos de confianza del 95 %. Los conceptos se agrupan por tipo de justificación; (D) e (I) indican el bloque que, según H1, apoyaría más el concepto: derecha o izquierda. La escala horizontal difiere entre paneles. Las estimaciones se presentan en la Tabla 6 del Anexo III.
+*Nota.* Elaboración propia. Probabilidades predichas con intervalos de confianza del 95 %. Los conceptos se agrupan por tipo de justificación; (JM) y (JP) indican si el concepto se asocia a la justicia de mercado o a la justicia política; H1 espera que la derecha apoye más los primeros y la izquierda, los segundos. La escala horizontal difiere entre paneles. Las estimaciones se presentan en la Tabla 6 del Anexo III.
 
 #### *H1a. Criterios de distribución* {#h1a.-criterios-de-distribución}
 
@@ -361,7 +361,7 @@ El algoritmo identifica dos comunidades en las 50 ejecuciones realizadas con dis
 
 ![][image7]
 
-*Nota.* Elaboración propia. Proporción de los actores de cada coalición que apoyó o rechazó cada concepto en al menos una intervención.
+*Nota.* Elaboración propia. Proporción de los actores de cada coalición que apoyó o rechazó cada concepto en al menos una intervención. (JM) y (JP) indican si el concepto se asocia a la justicia de mercado o a la justicia política.
 
 La coalición de justicia de mercado se distingue, sobre todo, por el apoyo a la propiedad de los fondos: la apoya el 76 % de sus actores, frente al 13 % de los actores de la coalición de justicia política. Adicionalmente, se observan diferencias similares en el apoyo a la previsión como mercado (71 % frente a 24 %), la capitalización individual (55 % frente a 1 %), la ineficiencia y riesgo estatal (52 % frente a 3 %) y la conciencia de costos (42 % frente a 9 %). La coalición de justicia de mercado se distingue también por sus rechazos: el 22 % de sus actores rechaza la solidaridad intergeneracional, frente al 1 % en la de justicia política. La reciprocidad contributiva, en cambio, no distingue a las coaliciones: la apoya el 52 % de los actores de la coalición de justicia de mercado y el 54 % de los de la de justicia política.
 

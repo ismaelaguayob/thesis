@@ -14,11 +14,11 @@ execute:
 ---
 
 Este reporte respalda la sección 5.4 del manuscrito. H2 sostiene que en el
-debate de la Ley 21.735 se identificarán dos polos discursivos principales,
-vinculados con la justicia de mercado y la justicia política. El polo de
-preservación empleará argumentos a favor de la propiedad y la capitalización
+debate de la Ley 21.735 los actores se agruparán en dos coaliciones discursivas,
+vinculadas con la justicia de mercado y la justicia política. La coalición de
+justicia de mercado empleará argumentos a favor de la propiedad y la capitalización
 individual, la reciprocidad contributiva, la conciencia de costos y la
-organización privada y mercantil de la previsión; el polo de transformación se
+organización privada y mercantil de la previsión; la coalición de justicia política se
 distinguirá por su apoyo a la igualdad o el universalismo y a la solidaridad
 intergeneracional.
 
@@ -26,7 +26,7 @@ El procedimiento sigue la sección 5 del suplemento metodológico: redes de
 congruencia y conflicto entre actores normalizadas por coseno, combinadas en
 una red con signo, y detección de comunidades mediante *signed spin-glass*
 repetida con distintas semillas. El número de comunidades no se fija. Las
-etiquetas de preservación y transformación se asignan después, según el
+etiquetas de justicia de mercado y justicia política se asignan después, según el
 repertorio de cada comunidad.
 
 ## Seteo de la sesión
@@ -203,8 +203,8 @@ right_share <- tapply(actors$bloque[match(names(best$membership), actors$speaker
 relabel <- setNames(seq_along(right_share), names(sort(right_share, decreasing = TRUE)))
 membership_main <- setNames(relabel[as.character(best$membership)], names(best$membership))
 # Nombres de las coaliciones según su repertorio (sección 5.4): la comunidad con
-# más actores de derecha es la de preservación.
-COMMUNITY_NAMES <- c("Preservación", "Transformación")
+# más actores de derecha es la de justicia de mercado.
+COMMUNITY_NAMES <- c("Justicia de mercado", "Justicia política")
 stopifnot(n_distinct(membership_main) == length(COMMUNITY_NAMES))
 community_name <- \(k) factor(COMMUNITY_NAMES[k], levels = COMMUNITY_NAMES)
 stability <- tibble(
@@ -303,36 +303,41 @@ repertoire |>
 ```{r}
 #| label: fig-h2-repertorio
 #| fig-cap: "Proporción de actores de cada comunidad que apoya y que rechaza cada concepto, Ley 21.735"
-#| fig-alt: "Dos paneles, apoyo y rechazo; cada concepto tiene un punto por comunidad, unidos por una línea, con la proporción de sus actores que expresa esa postura."
+#| fig-alt: "Dos paneles, apoyo y rechazo, con 12 conceptos agrupados por tipo de justificación; cada concepto tiene un punto por coalición, unidos por una línea, con la proporción de sus actores que expresa esa postura."
 #| fig-width: 9
 #| fig-height: 5.5
-concept_order <- repertoire |>
-  filter(postura == "Apoyo", comunidad == 1, concept_id != "actitud") |>
-  arrange(proporcion) |>
-  pull(concepto)
-# Actitud se omite de las figuras: tiene dos declaraciones en todo el corpus.
-# Cuando ambas comunidades tienen casi la misma proporción, sus puntos se
+# Los conceptos siguen el orden único de las figuras, agrupados por tipo de
+# justificación (R/analysis_base.R). La sigla entre paréntesis indica la
+# justicia a la que se asocia cada concepto: de mercado (JM) o política (JP).
+# Actitud se omite: tiene dos declaraciones en todo el corpus.
+h2_ids <- setdiff(CONCEPT_ORDER, "acuerdos_moderacion")
+h2_labels <- justice_label(h2_ids)
+# Cuando ambas coaliciones tienen casi la misma proporción, sus puntos se
 # separan levemente en vertical para que no se tapen.
 plot_repertoire <- repertoire |>
-  filter(concept_id != "actitud") |>
-  mutate(concepto = factor(concepto, levels = concept_order),
+  filter(concept_id %in% h2_ids) |>
+  mutate(etiqueta = factor(h2_labels[match(concept_id, h2_ids)], levels = rev(h2_labels)),
+         tipo = droplevels(concept_type(concept_id)),
          comunidad = community_name(comunidad)) |>
-  group_by(concepto, postura) |>
-  mutate(solapa = diff(range(proporcion)) < 0.015,
-         y = as.numeric(concepto) +
-           if_else(solapa, if_else(comunidad == levels(comunidad)[1], 0.13, -0.13), 0)) |>
+  group_by(etiqueta, postura) |>
+  mutate(solapa = diff(range(proporcion)) < 0.015) |>
   ungroup()
-fig_repertoire <- ggplot(plot_repertoire, aes(x = proporcion, y = y, color = comunidad)) +
-  geom_line(aes(group = concepto), color = "grey80", linewidth = 0.6) +
-  geom_point(size = 2.4) +
-  facet_wrap(~ postura) +
-  scale_y_continuous(breaks = seq_along(concept_order), labels = concept_order,
-                     expand = expansion(add = 0.6)) +
+first_h2 <- COMMUNITY_NAMES[1]
+fig_repertoire <- ggplot(plot_repertoire, aes(x = proporcion, y = etiqueta, color = comunidad)) +
+  geom_line(aes(group = etiqueta), color = "grey80", linewidth = 0.6) +
+  geom_point(data = \(d) filter(d, !solapa), size = 2.4) +
+  geom_point(data = \(d) filter(d, solapa, comunidad == first_h2), size = 2.4,
+             position = position_nudge(y = 0.16)) +
+  geom_point(data = \(d) filter(d, solapa, comunidad != first_h2), size = 2.4,
+             position = position_nudge(y = -0.16)) +
+  facet_grid(tipo ~ postura, scales = "free_y", space = "free_y") +
   scale_x_continuous(labels = label_percent(accuracy = 1, suffix = " %"), limits = c(0, 1)) +
   scale_color_manual(values = COMMUNITY_COLORS) +
-  labs(x = "Proporción de actores de la coalición", y = NULL, color = NULL) +
+  labs(x = "Proporción de actores de la coalición", y = NULL, color = "Coalición") +
   theme(legend.position = "top", panel.grid.major.y = element_blank(),
-        strip.text = element_text(face = "bold"), panel.spacing.x = unit(1.5, "lines"))
+        strip.text.y = element_text(angle = 0, hjust = 0, face = "bold", size = 9),
+        strip.text.x = element_text(face = "bold"),
+        panel.spacing.x = unit(1.2, "lines"), panel.spacing.y = unit(0.9, "lines"))
 print(fig_repertoire)
 ggsave(file.path(FIGURE_DIR, "figura7_h2_repertorio.png"), fig_repertoire,
        width = 9, height = 5.5, dpi = 300, bg = "white")

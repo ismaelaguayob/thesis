@@ -36,6 +36,42 @@ CONCEPT_SHORT <- c(
   acuerdos_moderacion = "Acuerdos y moderación"
 )
 
+# Orden único de los conceptos en las figuras: por tipo de justificación y,
+# dentro de cada tipo, primero los asociados a la justicia de mercado y luego
+# los asociados a la justicia política (sección 3 del manuscrito).
+DISTRIBUTION_CONCEPTS <- c("reciprocidad_contributiva", "necesidad_material",
+                           "igualdad_universalismo")
+ORGANIZATION_CONCEPTS <- c(
+  "propiedad_individual_fondos", "capitalizacion_individual",
+  "libertad_eleccion_previsional", "prevision_como_mercado",
+  "ineficiencia_estado", "conciencia_costos",
+  "solidaridad_intergeneracional", "solidaridad_previsional_colectiva",
+  "ilegitimidad_origen_dictatorial"
+)
+CONCEPT_ORDER <- c(DISTRIBUTION_CONCEPTS, ORGANIZATION_CONCEPTS, "acuerdos_moderacion")
+MARKET_JUSTICE_CONCEPTS <- c("reciprocidad_contributiva", ORGANIZATION_CONCEPTS[1:6])
+TYPE_LEVELS <- c("Criterios de\ndistribución", "Organización de\nla previsión",
+                 "Procedimental")
+concept_type <- function(concept_id) {
+  factor(dplyr::case_when(concept_id %in% DISTRIBUTION_CONCEPTS ~ TYPE_LEVELS[1],
+                          concept_id %in% ORGANIZATION_CONCEPTS ~ TYPE_LEVELS[2],
+                          TRUE ~ TYPE_LEVELS[3]),
+         levels = TYPE_LEVELS)
+}
+# Etiquetas de los conceptos en el orden de las figuras. En ggplot el primer
+# nivel queda abajo, por eso el eje vertical usa rev(concept_levels()).
+concept_levels <- function(ids = CONCEPT_ORDER) unname(CONCEPT_SHORT[ids])
+# Etiqueta con la justicia a la que se asocia cada concepto: de mercado (JM) o
+# política (JP). Acuerdos y moderación no se asocia a ninguna.
+POLITICAL_JUSTICE_CONCEPTS <- c("necesidad_material", "igualdad_universalismo",
+                                ORGANIZATION_CONCEPTS[7:9])
+justice_label <- function(ids) {
+  paste0(unname(CONCEPT_SHORT[ids]),
+         dplyr::case_when(ids %in% MARKET_JUSTICE_CONCEPTS ~ " (JM)",
+                          ids %in% POLITICAL_JUSTICE_CONCEPTS ~ " (JP)",
+                          TRUE ~ ""))
+}
+
 read_codebook_concepts <- function(path = CODEBOOK_PATH) {
   codebook <- jsonlite::fromJSON(path)
   tibble::as_tibble(codebook$concepts) |>

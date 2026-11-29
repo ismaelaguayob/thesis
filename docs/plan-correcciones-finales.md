@@ -57,8 +57,8 @@ Mostrarle el párrafo del argumento de la introducción y preguntar:
 - [x] **Resumen:** incluye el argumento, abre los hallazgos con la oración principal y cierra con su segunda mitad; sin fases, persistencia ni la oración causal. Quedó en 305 palabras (la guía pide 250 a 300).
 - [x] **Introducción, argumento:** reescrito según la opción C. Pendiente el visto bueno de JC.
 - [x] **Introducción, contribuciones:** tres contribuciones, sin anunciar resultados; "persistencia" pasó a "continuidad"; la metodológica va al final.
-- [ ] **Discusión:** abrir con la oración principal y agregar el párrafo de síntesis del conflicto (ver decisiones).
-- [ ] **Conclusiones:** el primer párrafo responde la pregunta con los tres mensajes. Quitar las menciones a fases y a persistencia (3 y 3) y la limitación de H4. Vincular la limitación de usar solo Sala con la lectura alternativa.
+- [x] **Discusión** (en `thesis.md`, sin stagear)**:** abrir con la oración principal y agregar el párrafo de síntesis del conflicto (ver decisiones).
+- [x] **Conclusiones** (en `thesis.md`, sin stagear)**:** el primer párrafo responde la pregunta con los tres mensajes. Quitar las menciones a fases y a persistencia (3 y 3) y la limitación de H4. Vincular la limitación de usar solo Sala con la lectura alternativa.
 
 ### 2. Renombrar a justicia de mercado y justicia política
 
@@ -68,14 +68,14 @@ Mostrarle el párrafo del argumento de la introducción y preguntar:
 - [x] **Hipótesis H2 y H3a** en la sección 3 y en la introducción.
 - [x] **Tabla 1**, nota de la Figura 1 y título de la sección 3 (ahora "justificaciones en disputa y bloques políticos").
 - [x] **Economía moral** salió del resumen y del argumento. Quedan dos menciones en las conclusiones, que salen al reescribirlas.
-- [ ] **Código:** `COMMUNITY_NAMES` en `procesamiento/resultados_h2.qmd` y los textos de ese archivo.
+- [x] **Código:** `COMMUNITY_NAMES` en `procesamiento/resultados_h2.qmd` y los textos de ese archivo.
 
 ### 3. Figuras
 
-- [ ] **Coaliciones (H2):** regenerar agrupada por tipo de justificación, con los nombres nuevos y el concepto esperado marcado, igual que en H1.
-- [ ] **Red de actores (H2):** nombres nuevos en los contornos o la leyenda, si los lleva.
-- [ ] **H3a:** reordenar los conceptos con el mismo orden que las demás.
-- [ ] **Orden único de conceptos:** el repertorio (5.2) y H1 están agrupados por tipo, pero dentro de cada tipo ordenan distinto (el repertorio por presencia total en el sistema mixto; H1 por bloque esperado y apoyo de la derecha). Definir un orden fijo en `R/analysis_base.R` y usarlo en las cuatro figuras: dentro de cada tipo, primero los conceptos de justicia de mercado y después los de justicia política. Implica regenerar también el repertorio y H1.
+- [x] **Coaliciones (H2):** regenerada agrupada por tipo de justificación, con los nombres nuevos y cada concepto marcado con (JM) o (JP). La misma sigla se usa en el repertorio y en H1, y las notas de las tres figuras en `thesis.md` la explican (sin stagear).
+- [x] **Red de actores (H2):** regenerada con los nombres nuevos en la leyenda.
+- [x] **H3a:** reordenada los conceptos con el mismo orden que las demás.
+- [x] **Orden único de conceptos:** el repertorio (5.2) y H1 están agrupados por tipo, pero dentro de cada tipo ordenan distinto (el repertorio por presencia total en el sistema mixto; H1 por bloque esperado y apoyo de la derecha). Definir un orden fijo en `R/analysis_base.R` y usarlo en las cuatro figuras: dentro de cada tipo, primero los conceptos de justicia de mercado y después los de justicia política. Repertorio y H1 regenerados con ese orden.
 - [x] **Diagrama de hipótesis** (drawio): rótulos de justicia de mercado y justicia política.
 - [x] **Figura 2:** sin H4.
 - [ ] **Nota de la Figura 1:** decía "propiedad individual" en vez de "propiedad de los fondos" y "flechas discontinuas" en vez de "punteadas". Corregido en `thesis.md`, sin stagear; falta en Google Docs.

@@ -192,10 +192,8 @@ presence_point |>
 #| fig-alt: "Barras apiladas con la proporción de intervenciones que solo apoyan, solo rechazan o hacen ambas cosas con cada concepto, en la PGU y en el sistema mixto."
 #| fig-width: 7.5
 #| fig-height: 5.5
-market_order <- presence_point |>
-  filter(debate == "Sistema mixto", concept_id %in% MARKET) |>
-  arrange(presencia) |>
-  pull(concept_id)
+# Orden único de las figuras (R/analysis_base.R).
+market_order <- intersect(CONCEPT_ORDER, MARKET)
 bars <- presence_point |>
   filter(concept_id %in% MARKET) |>
   pivot_longer(c(solo_apoyo, ambas, solo_rechazo), names_to = "postura", values_to = "valor") |>
