@@ -83,16 +83,17 @@ Mostrarle el párrafo del argumento de la introducción y preguntar:
 
 ### 4. Otros ajustes de texto
 
-- [ ] **Corpus de cada hipótesis:** decir en la metodología, de forma explícita, qué debates y cuántas intervenciones usa cada una (H1 y H2: solo la Ley N.º 21.735; H3: esa ley frente a las dos de la PGU).
-- [ ] **Rechazos en H1:** revisar que 5.3 les dé suficiente espacio; en la presentación quedaron poco tratados.
-- [ ] **Economía moral en 1.1 y en la introducción:** una definición breve y conectada con la sociología de la justicia, como en la lámina de introducción.
-- [ ] **"Persistencia"** en las secciones 1, 2 y 4: conservar solo donde es contexto.
-- [ ] **Título de 5.3.**
+- [x] **Corpus de cada hipótesis** (en 4.1 de `thesis.md`, sin stagear)**:** decir en la metodología, de forma explícita, qué debates y cuántas intervenciones usa cada una (H1 y H2: solo la Ley N.º 21.735; H3: esa ley frente a las dos de la PGU).
+- [x] **Rechazos en H1:** 5.3 está bien; el comentario era solo de la presentación.
+- [x] **Economía moral en 1.1 y en la introducción** (1.1 sin stagear; la introducción ya la definía)**:** una definición breve y conectada con la sociología de la justicia, como en la lámina de introducción.
+- [x] **"Persistencia":** solo quedan dos menciones en la sección 2, ambas de contexto (Madariaga).
+- [x] **Título de 5.3:** "H1: Bloques políticos" (sin stagear; cambiarlo también en el índice).
 
 ### 5. Cierre
 
-- [ ] **Renumerar figuras:** hoy van 1, 2, 5, 6, 7, 8, 10, 11 en el texto y 14, 3, 4 en anexos.
-- [ ] **Renumerar tablas** (1 a 9) y revisar todas las referencias cruzadas.
+- [x] **Renumerar figuras** (en `thesis.md`, sin stagear)**:** quedan 1 a 8 en el texto y 9 a 11 en el Anexo IV. Cambian: 5→3, 6→4, 7→5, 8→6, 10→7, 11→8, 14→9, 3→10, 4→11. Falta en Google Docs.
+- [x] **Tablas:** ya estaban correlativas (1 a 9) y sus referencias coinciden.
+- [x] **Anexo IV, bloques políticos:** apartado nuevo "Identificación de los bloques políticos" (sin stagear); el apartado anterior pasa a llamarse "Segmentación y reglas de conteo".
 - [x] **Referencias** actualizadas.
 - [ ] **Índice** en Google Docs.
 - [ ] **Formato de la escuela** (por ejemplo, fuente de los datos en cada figura).
